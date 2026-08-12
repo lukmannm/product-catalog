@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-ink-50: #f7f7f6;
+  --color-ink-100: #efeeec;
+  --color-ink-200: #dddad5;
+  --color-ink-300: #c1bcb3;
+  --color-ink-400: #989285;
+  --color-ink-500: #767065;
+  --color-ink-600: #5c574d;
+  --color-ink-700: #48453d;
+  --color-ink-800: #302e29;
+  --color-ink-900: #1c1b18;
+
+  --color-accent-50: #fdf5f0;
+  --color-accent-100: #f9e6d8;
+  --color-accent-200: #f0c7a3;
+  --color-accent-300: #e4a56d;
+  --color-accent-400: #d68544;
+  --color-accent-500: #c26a2b;
+  --color-accent-600: #a15522;
+  --color-accent-700: #7d431d;
+  --color-accent-800: #5c331a;
+  --color-accent-900: #3f2415;
+}
+
+@layer base {
+  h1, h2, h3 {
+    @apply font-display;
+  }
+  ::selection {
+    @apply bg-accent-200;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-accent-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-ink-200 bg-white px-4 py-2.5 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink-700;
+  }
+  .field-input {
+    @apply w-full rounded-md border border-ink-200 bg-white px-3 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-200;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs text-red-600;
+  }
+}
